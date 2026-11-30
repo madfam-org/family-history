@@ -44,7 +44,7 @@ permissions:
 
 jobs:
   build-publish:
-    uses: madfam-org/enclii/.github/workflows/build-publish.yml@c8b4647e8300733bc0a3d70a067173378aac633a # enclii main after v1.0.0-alpha.14, actions pinned by SHA
+    uses: madfam-org/enclii/.github/workflows/build-publish.yml@1b2277eb1017492f55a929bb05dce69d1462fa42 # enclii main after v1.0.0-alpha.14, actions pinned by SHA
     with:
       image_prefix: ghcr.io/madfam-org
       kustomization_path: infra/k8s/production
