@@ -81,7 +81,7 @@ CI and review enforce these. A change that breaks one does not merge.
 |---|---|
 | `api/` | Python 3.12 service. Package `family_history`: API, worker, migrations, MCP |
 | `api/src/family_history/domain/`, `api/src/family_history/gedcom/` | Pure genealogy library (no I/O): names, dates, kinship, privacy rules, GEDCOM 7 and 5.5.1, synthetic data |
-| `apps/web/` | Next.js 16.3.8 app: the public landing and the signed-in app, routed by host |
+| `apps/web/` | Next.js 16.4.5 app: the public landing and the signed-in app, routed by host |
 | `packages/contracts/` | Generated OpenAPI and TS types, plus the export JSON Schema |
 | `infra/`, `enclii.yaml`, `janua.client.yaml` | Deployment manifests (names only, never secret values) |
 | `scripts/` | Repo guards run by CI |
