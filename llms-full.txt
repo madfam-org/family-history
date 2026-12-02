@@ -48,7 +48,7 @@ deployed. docs/HONEST_STATUS.md is authoritative.
 
 - **API:** uvicorn `family_history.app:app` on 8000. `/health` is liveness; `/ready` checks the DB
   and migrations. Metrics on :9090. OpenAPI snapshot in `packages/contracts/openapi.json`.
-- **Web:** Next.js 16.3.8 standalone on 3000, `/api/health`. Hosts: `fh.madfam.io` for the
+- **Web:** Next.js 16.4.5 standalone on 3000, `/api/health`. Hosts: `fh.madfam.io` for the
   landing, `fh-app.madfam.io` for the app, `fh-api.madfam.io` for the API.
 - **Auth:** Janua issuer `https://auth.madfam.io`, audience `family-history-api`. The web app uses
   its own session secret (never the Janua client secret). `FH_AUTH_DISABLED` is honoured only in

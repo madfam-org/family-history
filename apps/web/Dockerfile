@@ -1,4 +1,4 @@
-# family-history web: Next.js 16.3.8 standalone server (landing + app, routed by host).
+# family-history web: Next.js 16.4.5 standalone server (landing + app, routed by host).
 # Build context: the repository root (pnpm workspace).
 #   docker build -f apps/web/Dockerfile -t ghcr.io/madfam-org/family-history-web .
 #

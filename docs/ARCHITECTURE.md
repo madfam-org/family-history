@@ -48,7 +48,7 @@ These values are fixed. Changing any of them needs an ADR in [`docs/adr/`](./adr
 | OpenAPI | `python -m family_history.cli openapi` writes `packages/contracts/openapi.json`. CI fails on drift |
 | Worker | `celery -A family_history.worker:celery_app worker` |
 | MCP | `python -m family_history.mcp` (stdio) |
-| Web | `apps/web`, package `@family-history/web`, Next.js **16.3.8** standalone on port `3000`. `GET /api/health` → `200` |
+| Web | `apps/web`, package `@family-history/web`, Next.js **16.4.5** standalone on port `3000`. `GET /api/health` → `200` |
 | Images | `ghcr.io/madfam-org/family-history-api` (api, worker, migrate, mcp) and `ghcr.io/madfam-org/family-history-web` |
 | Dockerfiles | `api/Dockerfile` (context `api/`) and `apps/web/Dockerfile` (context: repo root, for the pnpm workspace) |
 | Kubernetes | Namespace `family-history`.<br>Services: `family-history-web` (80 → 3000), `family-history-api` (80 → 8000), `family-history-api-metrics` (9090) |
