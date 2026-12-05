@@ -1,13 +1,24 @@
 # Honest status
 
-> Last Updated: 2026-10-01
+> Last Updated: 2026-12-05
 
 This is the only list of what works. When behaviour changes, update this file in the same PR.
 
-## 2026-10-01: first build wave (on `main`)
+## Launch status
 
-**Not running anywhere.** No host serves this project yet. Deployment waits on the platform's
-onboarding steps; see [DEPLOYMENT.md](./DEPLOYMENT.md).
+**Incubating.** Platform onboarding and the first signed image pins are pending. The
+[deployment manifest](../infra/k8s/production/kustomization.yaml) still uses placeholder digests,
+and [the deploy workflow](../.github/workflows/build-deploy.yml) is manual dispatch only. The
+public brand and a signed-in client verification are pending.
+[Deployment plan](./DEPLOYMENT.md).
+
+The MADFAM ERP lists Family History as a secondary service marked «Próximamente», with no
+destination. This records the project in the catalog without granting access or connecting
+family data. The source repository and all its examples use synthetic data. Real family
+records and information about living people belong inside authenticated, authorized family
+spaces. [Privacy rules](./PRIVACY.md).
+
+## Capabilities on `main`
 
 **Exists and is tested**
 
@@ -28,8 +39,12 @@ onboarding steps; see [DEPLOYMENT.md](./DEPLOYMENT.md).
   - row-level security forced on every table;
   - v1 create/read/update for spaces, people, relationships, events, places, sources, citations
     and assertions;
-  - the waitlist endpoint;
-  - a generated OpenAPI contract.
+  - the waitlist endpoint, which remains disabled for collection;
+  - the [generated OpenAPI contract](../packages/contracts/openapi.json). On 2026-12-05,
+    [#63](https://github.com/madfam-org/family-history/pull/63) documented the existing
+    Janua bearer requirement on 26 v1 operations. `GET /health`, `GET /ready` and
+    `POST /v1/waitlist` are the three operations without a bearer requirement. Token,
+    scope and early-access behavior were preserved.
 - **Web app:**
   - a Spanish-first landing, noindex by default, with structured data matching its FAQ;
   - a Janua sign-in app shell: families, people, person page, account settings.
@@ -37,6 +52,11 @@ onboarding steps; see [DEPLOYMENT.md](./DEPLOYMENT.md).
   workflow that only runs on manual dispatch.
 
 **Does not exist yet**
+
+- **MCP server.** The [planned read-only-first stdio design](./ARCHITECTURE.md#runtime)
+  uses the API's OpenAPI contract. The repository has no `family_history.mcp` entry point
+  or OpenAPI operation for the pure GEDCOM date library. Future tools must preserve
+  the same family-space access and privacy boundary as the API.
 
 - **Wiring between the library and the API.** Dates are stored as GEDCOM text with no computed
   bounds or display. Living status is not computed from events. There are no kinship,

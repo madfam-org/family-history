@@ -1,6 +1,6 @@
 # Architecture and contracts
 
-> Last Updated: 2026-10-01
+> Last Updated: 2026-12-05
 >
 > Boundary checkpoint (2026-10-01): public document. It names public hosts and ecosystem roles
 > only. Topology, secret paths and runbooks live in the private internal-devops repository, per
@@ -17,7 +17,7 @@ families ──▶ web (Next.js, one pod)          fh.madfam.io      public land
                  │       └──▶ object storage (private bucket, presigned URLs)
                  ▼
              worker (Celery) ──▶ imports, exports, media derivatives, ecosystem calls
-             mcp (generated from the API's OpenAPI; read-only tools first)
+             planned MCP (generated from the API's OpenAPI; read-only tools first)
 ```
 
 **Ecosystem seams.** These are consumed, never rebuilt (see [ECOSYSTEM.md](../ECOSYSTEM.md)):
@@ -47,7 +47,7 @@ These values are fixed. Changing any of them needs an ADR in [`docs/adr/`](./adr
 | Migrations | `python -m family_history.cli migrate`: Alembic upgrade head, using `DIRECT_DATABASE_URL` |
 | OpenAPI | `python -m family_history.cli openapi` writes `packages/contracts/openapi.json`. CI fails on drift |
 | Worker | `celery -A family_history.worker:celery_app worker` |
-| MCP | `python -m family_history.mcp` (stdio) |
+| MCP (planned) | `python -m family_history.mcp` (stdio). See [current capability status](./HONEST_STATUS.md). |
 | Web | `apps/web`, package `@family-history/web`, Next.js **16.4.5** standalone on port `3000`. `GET /api/health` → `200` |
 | Images | `ghcr.io/madfam-org/family-history-api` (api, worker, migrate, mcp) and `ghcr.io/madfam-org/family-history-web` |
 | Dockerfiles | `api/Dockerfile` (context `api/`) and `apps/web/Dockerfile` (context: repo root, for the pnpm workspace) |
@@ -90,6 +90,9 @@ contract both sides build against.
 
 - **Auth.** Every `/v1/*` route except `POST /v1/waitlist` needs a Janua RS256 Bearer token with
   audience `family-history-api`.
+- **OpenAPI.** `JanuaBearer` describes the existing JWT requirement at the operation level.
+  Liveness, readiness and waitlist are the anonymous operations. The schema records bearer
+  authentication, while the API enforces scopes, early access and family-space permissions.
 - **Scopes.** `GET`, `HEAD` and `OPTIONS` need `fh:read`; every other method needs `fh:write`;
   a missing scope gets `403 insufficient_scope`. `/v1/me` and `/v1/waitlist` need no scope.
   Janua grants only scopes in the web client's allowed list (`openid profile email fh:read fh:write`).
