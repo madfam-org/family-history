@@ -2016,6 +2016,14 @@
         "title": "WaitlistRequest",
         "type": "object"
       }
+    },
+    "securitySchemes": {
+      "JanuaBearer": {
+        "bearerFormat": "JWT",
+        "description": "Janua access token for the family-history-api audience.",
+        "scheme": "bearer",
+        "type": "http"
+      }
     }
   },
   "info": {
@@ -2187,6 +2195,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Link Citations",
         "tags": [
           "assertions"
@@ -2301,6 +2314,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Change Status",
         "tags": [
           "assertions"
@@ -2397,6 +2415,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Delete Event",
         "tags": [
           "events"
@@ -2508,6 +2531,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Update Event",
         "tags": [
           "events"
@@ -2600,6 +2628,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Me",
         "tags": [
           "spaces"
@@ -2697,6 +2730,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Delete Person",
         "tags": [
           "people"
@@ -2799,6 +2837,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Get Person",
         "tags": [
           "people"
@@ -2910,6 +2953,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Patch Person",
         "tags": [
           "people"
@@ -3006,6 +3054,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Delete Relationship",
         "tags": [
           "relationships"
@@ -3113,6 +3166,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "List Citations",
         "tags": [
           "sources"
@@ -3224,6 +3282,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Create Citation",
         "tags": [
           "sources"
@@ -3319,6 +3382,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "List Spaces",
         "tags": [
           "spaces"
@@ -3419,6 +3487,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Create Space",
         "tags": [
           "spaces"
@@ -3522,6 +3595,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Get Space",
         "tags": [
           "spaces"
@@ -3633,6 +3711,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Rename Space",
         "tags": [
           "spaces"
@@ -3769,6 +3852,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "List Assertions",
         "tags": [
           "assertions"
@@ -3881,6 +3969,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Create Assertion",
         "tags": [
           "assertions"
@@ -3995,6 +4088,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Create Event",
         "tags": [
           "events"
@@ -4102,6 +4200,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "List Members",
         "tags": [
           "spaces"
@@ -4252,6 +4355,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "List People",
         "tags": [
           "people"
@@ -4363,6 +4471,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Create Person",
         "tags": [
           "people"
@@ -4533,6 +4646,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Search Places",
         "tags": [
           "places"
@@ -4644,6 +4762,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Create Place",
         "tags": [
           "places"
@@ -4758,6 +4881,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Create Relationship",
         "tags": [
           "relationships"
@@ -4894,6 +5022,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "List Sources",
         "tags": [
           "sources"
@@ -5006,6 +5139,11 @@
             "description": "Too Many Requests"
           }
         },
+        "security": [
+          {
+            "JanuaBearer": []
+          }
+        ],
         "summary": "Create Source",
         "tags": [
           "sources"

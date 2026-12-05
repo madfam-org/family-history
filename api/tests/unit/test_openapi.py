@@ -39,6 +39,25 @@ def test_contract_covers_the_v1_surface() -> None:
     assert expected <= present
 
 
+def test_contract_declares_the_existing_janua_bearer_boundary() -> None:
+    document = json.loads(current_openapi())
+    assert "security" not in document
+    scheme = document["components"]["securitySchemes"]["JanuaBearer"]
+    assert scheme["type"] == "http"
+    assert scheme["scheme"] == "bearer"
+    assert scheme["bearerFormat"] == "JWT"
+
+    anonymous = {("get", "/health"), ("get", "/ready"), ("post", "/v1/waitlist")}
+    methods = {"get", "head", "options", "post", "put", "patch", "delete"}
+    for path, operations in document["paths"].items():
+        for method in methods & operations.keys():
+            security = operations[method].get("security")
+            if (method, path) in anonymous:
+                assert security is None, (method, path)
+            elif path.startswith("/v1/"):
+                assert security == [{"JanuaBearer": []}], (method, path)
+
+
 def test_check_openapi_detects_drift(tmp_path: Path) -> None:
     stale = tmp_path / "openapi.json"
     stale.write_text("{}\n", encoding="utf-8")
