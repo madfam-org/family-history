@@ -2,14 +2,14 @@
 
 > Last Updated: 2026-10-01
 
-One Next.js 16.3.8 standalone server (`@family-history/web`, AGPL-3.0-only) serves both the
+One Next.js 16.4.5 standalone server (`@family-history/web`, AGPL-3.0-only) serves both the
 public landing and the signed-in app, routed by host. Spanish (es-MX) first, English second.
 
 ## What was built
 
 - **Workspace.** Root `package.json` (`packageManager: pnpm@9.15.0`), `pnpm-workspace.yaml`
-  (`apps/*`, `packages/*`), project-level `.npmrc`. Pinned: `next` 16.3.8 and
-  `eslint-config-next` 16.3.8 (GHSA-vcvr-r3jv-pc5j), React 19.2.8, TypeScript 5.9.3,
+  (`apps/*`, `packages/*`), project-level `.npmrc`. Pinned: `next` 16.4.5 and
+  `eslint-config-next` 16.4.5 (security floor), React 19.2.8, TypeScript 5.9.3,
   Tailwind CSS 4.3, next-intl 4.14, jose 6, zod 4, Vitest 4 (Vitest 5 needs Node ≥ 22.12).
 - **Host routing** (`src/proxy.ts` → `src/lib/routing/host-routing.ts`). Public paths are
   rewritten to two internal trees, `/<locale>/site/...` (landing) and `/<locale>/workspace/...`

@@ -16,7 +16,8 @@ from dataclasses import dataclass, field
 from typing import Annotated, Any, Protocol
 
 import jwt
-from fastapi import Depends, Request
+from fastapi import Depends, Request, Security
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
 
 from family_history.config import AppSettings, Settings
@@ -33,6 +34,14 @@ SCOPE_WRITE = "fh:write"
 SCOPE_EXPORT = "fh:export"
 SCOPE_ADMIN = "fh:admin"
 _READ_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+
+# Keep the existing error envelopes and local synthetic bypass in current_principal.
+_janua_bearer = HTTPBearer(
+    scheme_name="JanuaBearer",
+    bearerFormat="JWT",
+    description="Janua access token for the family-history-api audience.",
+    auto_error=False,
+)
 
 SYNTHETIC_SUB = "synthetic-local-user"
 SYNTHETIC_EMAIL = "persona.sintetica@example.test"
@@ -181,22 +190,24 @@ def get_verifier(request: Request) -> TokenVerifier:
     return verifier
 
 
-def _bearer_token(request: Request) -> str:
-    header = request.headers.get("authorization")
-    if not header:
+def _bearer_token(request: Request, credentials: HTTPAuthorizationCredentials | None) -> str:
+    if not request.headers.get("authorization"):
         raise _unauthorized("missing_token", "A bearer token is required.")
-    scheme, _, token = header.partition(" ")
-    token = token.strip()
-    if scheme.lower() != "bearer" or not token:
+    token = credentials.credentials.strip() if credentials is not None else ""
+    if not token:
         raise _unauthorized("invalid_token", "The Authorization header must be a bearer token.")
     return token
 
 
-def current_principal(request: Request, settings: AppSettings) -> Principal:
+def current_principal(
+    request: Request,
+    settings: AppSettings,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Security(_janua_bearer)],
+) -> Principal:
     """Authenticate the request. Does not enforce early access (see `require_early_access`)."""
     if settings.auth_disabled and settings.is_dev:
         return synthetic_principal()
-    token = _bearer_token(request)
+    token = _bearer_token(request, credentials)
     return get_verifier(request).verify(token)
 
 

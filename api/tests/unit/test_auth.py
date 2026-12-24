@@ -157,14 +157,18 @@ def test_missing_token_is_401_with_envelope(client: TestClient) -> None:
     assert response.headers["www-authenticate"] == "Bearer"
 
 
-def test_non_bearer_scheme(client: TestClient) -> None:
-    response = client.get("/v1/spaces", headers={"Authorization": "Basic abc"})
+@pytest.mark.parametrize("authorization", ["Basic abc", "Bearer", "Bearer   ", "Bearer\tabc"])
+def test_malformed_bearer_is_401(client: TestClient, authorization: str) -> None:
+    response = client.get("/v1/spaces", headers={"Authorization": authorization})
+    assert response.status_code == 401
     assert response.json()["error"]["code"] == "invalid_token"
+    assert response.headers["www-authenticate"] == "Bearer"
 
 
-def test_me_without_early_access(client: TestClient, make_token: TokenFactory) -> None:
+@pytest.mark.parametrize("header", ["Bearer {token}", "bEaReR   {token}  "])
+def test_me_without_early_access(client: TestClient, make_token: TokenFactory, header: str) -> None:
     token = make_token("user-zeta")
-    response = client.get("/v1/me", headers={"Authorization": f"Bearer {token}"})
+    response = client.get("/v1/me", headers={"Authorization": header.format(token=token)})
     assert response.status_code == 200
     assert response.json() == {
         "sub": "user-zeta",

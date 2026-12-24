@@ -1,17 +1,18 @@
 # Deployment
 
-> Last Updated: 2026-10-01
+> Last Updated: 2026-12-05
 >
 > Boundary checkpoint (2026-10-01): public document. It describes how family-history is deployed through
 > Enclii at the level a contributor needs. Operator procedures, cluster topology, secret paths beyond the
 > names below, and break-glass steps live in the private internal-devops repository and are never copied
 > here.
 
-family-history runs on MADFAM's platform: Enclii (PaaS) on Kubernetes, with GitOps sync, a Cloudflare
-tunnel as the only edge, Janua for identity and the platform's secret store. **Enclii first:** every
-production action goes through Enclii's web UI, API or CLI.
+The deployment plan uses Enclii, GitOps sync, a Cloudflare tunnel and Janua for identity.
+Onboarding and the first signed image pins remain pending.
+[Current launch status](./HONEST_STATUS.md#launch-status).
+**Enclii first:** every production action goes through Enclii's web UI, API or CLI.
 
-## What gets deployed
+## Declared workloads
 
 | Workload | Image | Kubernetes | Public host |
 |---|---|---|---|

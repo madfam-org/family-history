@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "product": "family-history",
+  "service": "family-history",
+  "owner": "family-history",
+  "coverage": "partial",
+  "source_revision": "69cfc8b8d0c10a8a9a619ba95c7041763d694c1b",
+  "observed_at": "2026-12-09T13:22:42+00:00",
+  "capabilities": [
+    {
+      "id": "person-file",
+      "label": "Consultar la ficha de una persona",
+      "job": "Revisar el expediente de una persona en el espacio familiar autorizado de la aplicación.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/family-history/blob/69cfc8b8d0c10a8a9a619ba95c7041763d694c1b/apps/web/src/app/[locale]/workspace/personas/[personId]/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/[locale]/workspace/personas/[personId]",
+          "action": "read",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/family-history/blob/69cfc8b8d0c10a8a9a619ba95c7041763d694c1b/apps/web/src/app/[locale]/workspace/personas/[personId]/page.tsx"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
