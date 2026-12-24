@@ -23,7 +23,7 @@ Commands you will use most:
 | Why a pod is not ready | `enclii ops pods diagnose --project family-history` |
 | Recent logs of a service | `enclii logs family-history-api` (or `family-history-web`) |
 | Releases and rollback | `enclii releases family-history-api`, then `enclii rollback family-history-api` (to the previous running deployment; add a v-number from the list to pick an older one) |
-| Restart through a safe rollout | `enclii ops pods restart family-history-api --project family-history` |
+| Restart through a safe rollout | `enclii ops pods restart deployment/family-history-api --namespace family-history` (or `deployment/family-history-web`); the target names the kind and `--namespace` is required |
 | ExternalSecret readiness | `enclii ops secrets external family-history-api --project family-history` |
 
 The contract paths: the API answers `/health` (liveness, no dependencies) and `/ready` (database and
