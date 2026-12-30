@@ -4,24 +4,68 @@
   "service": "family-history",
   "owner": "family-history",
   "coverage": "partial",
-  "source_revision": "69cfc8b8d0c10a8a9a619ba95c7041763d694c1b",
-  "observed_at": "2026-12-09T13:22:42+00:00",
+  "source_revision": "91bb553056db7fee7150f5742718574a52192c0c",
+  "observed_at": "2026-12-30T19:16:45+00:00",
   "capabilities": [
     {
       "id": "person-file",
       "label": "Consultar la ficha de una persona",
-      "job": "Revisar el expediente de una persona en el espacio familiar autorizado de la aplicación.",
+      "job": "Consultar la ficha de una persona visible en un espacio familiar autorizado desde la aplicación con sesión iniciada.",
       "audience": "platform_users",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/family-history/blob/69cfc8b8d0c10a8a9a619ba95c7041763d694c1b/apps/web/src/app/[locale]/workspace/personas/[personId]/page.tsx",
+      "evidence_url": "https://github.com/madfam-org/family-history/blob/91bb553056db7fee7150f5742718574a52192c0c/apps/web/src/app/%5Blocale%5D/workspace/personas/%5BpersonId%5D/page.tsx#L39-L62",
       "surfaces": [
         {
           "kind": "browser",
-          "entry": "/[locale]/workspace/personas/[personId]",
+          "entry": "/[locale]/personas/[personId]",
           "action": "read",
           "access": "member",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/family-history/blob/69cfc8b8d0c10a8a9a619ba95c7041763d694c1b/apps/web/src/app/[locale]/workspace/personas/[personId]/page.tsx"
+          "evidence_url": "https://github.com/madfam-org/family-history/blob/91bb553056db7fee7150f5742718574a52192c0c/apps/web/src/app/%5Blocale%5D/workspace/personas/%5BpersonId%5D/page.tsx#L44-L51",
+          "first_action": "Entra en tu espacio autorizado y elige una ficha visible en la lista. La ruta con workspace es interna y no se abre directamente.",
+          "setup": "Solo para integrantes autorizados con acceso anticipado en la aplicación. La incorporación a la plataforma y la verificación con sesión iniciada siguen pendientes."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "family-spaces",
+      "label": "Consultar mis espacios familiares",
+      "job": "Revisar mi rol y el número de personas que puedo ver en cada espacio familiar al que pertenezco.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/family-history/blob/91bb553056db7fee7150f5742718574a52192c0c/apps/web/src/app/%5Blocale%5D/workspace/page.tsx#L29-L51",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/[locale]",
+          "action": "read",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/family-history/blob/91bb553056db7fee7150f5742718574a52192c0c/apps/web/src/lib/routing/host-routing.ts#L65-L78",
+          "first_action": "En la aplicación con sesión iniciada, revisa la lista de familias y elige el espacio que corresponda.",
+          "setup": "Solo para integrantes autorizados con acceso anticipado en la aplicación. La incorporación a la plataforma y la verificación con sesión iniciada siguen pendientes."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "family-search",
+      "label": "Buscar personas en un espacio familiar",
+      "job": "Buscar por nombre entre las personas que puedo ver en el espacio familiar elegido.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/family-history/blob/91bb553056db7fee7150f5742718574a52192c0c/apps/web/src/app/%5Blocale%5D/workspace/familias/%5BspaceId%5D/page.tsx#L34-L48",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/[locale]/familias/[spaceId]",
+          "action": "read",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/family-history/blob/91bb553056db7fee7150f5742718574a52192c0c/apps/web/src/app/%5Blocale%5D/workspace/familias/%5BspaceId%5D/page.tsx#L60-L90",
+          "first_action": "Abre un espacio autorizado, usa el buscador de personas y revisa las coincidencias disponibles.",
+          "setup": "Solo para integrantes autorizados con acceso anticipado en la aplicación. La incorporación a la plataforma y la verificación con sesión iniciada siguen pendientes."
         }
       ],
       "offers": []
